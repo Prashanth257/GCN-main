@@ -69,17 +69,3 @@ VIDEO_DIR = "./videos/"
 •	Training curves and confusion matrices
 •	Console output for accuracy and evaluation results
 
-**Materials and Methods:
-Computing Infrastructure:**
-All experiments were conducted in a controlled computational environment to ensure consistency and reproducibility. The implementation was carried out on a system running Windows 11. The hardware configuration consisted of 8 GB RAM and an Intel Core i5 processor, providing sufficient computational capability for model development and evaluation.
-**Dataset:**
-The dataset used in this study comprises squat exercise videos obtained from the publicly available Workout/ExercisesVideo on Kaggle (https://www.kaggle.com/datasets/hasyimabdillah/workoutfitness-video). It contains MP4 video recordings captured under diverse real-world conditions. Access to the dataset requires a valid Kaggle account.
-
-**Evaluation Method are evaluated on test sets using:**
-The performance of the proposed framework is evaluated using a stratified data splitting strategy to ensure balanced class representation across subsets. The dataset is divided into training (70%), validation (15%), and testing (15%) sets. Classification performance is assessed using standard evaluation metrics. Primary metrics include accuracy, precision, recall, and F1-score, which provide a comprehensive measure of model effectiveness in binary classification (Safe vs. Risk). In addition, secondary evaluation is performed through confusion matrices and detailed classification reports to further analyze model predictions. Both the ST-GCN and CTR-GCN models are evaluated on the held-out test set comprising 15% of the skeleton sequence samples. During training, early stopping is employed based on validation loss with a patience of eight epochs, and the model achieving the lowest validation loss is selected for final evaluation. All evaluation metrics are computed using standard functions from the scikit-learn library, and results are visualized through confusion matrix heatmaps, as well as training and validation loss and accuracy curves. These visualizations facilitate monitoring of the learning process and provide insights into model convergence and generalization performance.
-
-**Limitations:**
-During the auto-labelling process, it was identified that the class was imbalanced, it was considered a significant limitation. The class was particularly underserved by "Bad Form", whereas the dataset was majorly controlled by "Safe Form" samples. The imblanceness might present a risk of class-bias, that effectively restricts the model's sensitivity towards minor errors. As a result, the evaluation metrics provide a deeper understanding.
-Due to the dependency on the orientation provided by the camera, various videos exhibit misalignment. The limitations include the misdetection or frontal view; dependency on the sagittal plane restrict the framework in detecting various errors. The symmetry index provides a dedicated estimation, that may not exclusively capture all the movements associated with injury. 
-
-
